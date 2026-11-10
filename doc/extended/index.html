@@ -178,7 +178,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
 <body>
 <div id="top-header">
   <img id="logo" src="../image13215-yqx-200w.png" alt="Logo">
-  <h3>参加者ポータル</h3>
+  <h3>参加者データポータル</h3>
   <div class="hd-spacer"></div>
 </div>
 <div id="patient-bar">
@@ -921,7 +921,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     const rec = imagePopupState.records[imagePopupState.index];
     if (!rec) return;
     const query = new URLSearchParams({ exam: rec.examType, timepoint: rec.timepointId, occurrence: String(rec.occurrence || 0) });
-    window.open(`file:///C:/Users/%E7%8E%8B%E6%AD%A3%E8%8F%8A/OneDrive%20-%20iTMS%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE/zzzzz/%E7%94%BB%E5%83%8F%E8%A1%A8%E7%A4%BA/demo.github.io/doc/viewer/index.html?${query.toString()}`, '_blank', 'noopener');
+    window.open(`../viewer/index.html?${query.toString()}`, '_blank', 'noopener');
   };
   window.closeDrawer = function() {
     document.getElementById('drawer').classList.remove('open');
