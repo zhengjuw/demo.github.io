@@ -1,0 +1,133 @@
+.portal-home-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.portal-home-link:hover h3 {
+  text-decoration: underline;
+}
+#patient-bar {
+  --patient-bar-padding: clamp(10px, 3vw, 20px);
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 12px);
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 var(--patient-bar-padding);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.patient-details {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-mid);
+  font-size: 12px;
+}
+.patient-details > span {
+  margin-inline-start: clamp(5px, 1.5vw, 10px);
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: clamp(5px, 1.5vw, 10px);
+  white-space: nowrap;
+}
+.patient-details .patient-cancer-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.patient-cohort-summary { cursor: help; }
+.patient-details-anchor {
+  position: relative;
+  flex-shrink: 0;
+}
+.patient-details-trigger {
+  display: block;
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--blue-mid);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.patient-detail-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(480px, calc(100vw - 2 * var(--patient-bar-padding)));
+  max-height: min(360px, calc(100dvh - var(--header-h) - 44px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(26, 35, 50, 0.14);
+  color: var(--text-dark);
+}
+.patient-detail-panel h4 {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.patient-detail-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.patient-detail-panel th,
+.patient-detail-panel td {
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.patient-detail-panel th:first-child { width: 34%; }
+.patient-detail-panel thead { background: var(--blue-pale); }
+.patient-detail-panel tbody tr:nth-child(even) { background: var(--bg); }
+.patient-detail-panel tbody th { font-weight: 500; }
+.patient-cancer-types { list-style: none; }
+.patient-cancer-types li + li { margin-top: 4px; }
+@media (pointer: coarse) {
+  .patient-details-trigger { min-height: 44px; }
+}
+#baseDateSelect {
+  flex-shrink: 0;
+  min-width: min(155px, 43%);
+  max-width: 43%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--blue-mid);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--blue-dark);
+  font: 500 12px var(--font);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  #patient-bar { flex-wrap: wrap; padding-block: 4px; gap: 4px 8px; }
+  #baseDateSelect { max-width: 100%; min-width: 155px; }
+  .patient-detail-panel { max-height: min(360px, calc(100dvh - var(--header-h) - 78px)); }
+}
+.timeline-history-toggle {
+  position: absolute; top: 50%; inset-inline-end: -8px; transform: translateY(-50%);
+  min-height: 23px; padding: 2px 5px; white-space: nowrap;
+  border: 1px solid #b3c4dc; border-radius: 4px; background: var(--surface);
+  color: var(--blue-dark); font: 600 11px var(--font); cursor: pointer;
+}
+.timeline-history-toggle:hover { background: var(--blue-light); }
+.thead-group th[aria-current="location"] {
+  background: var(--blue-soft);
+}
+.base-date-column {
+  position: absolute;
+  top: 0;
+  background: rgba(61, 126, 255, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}

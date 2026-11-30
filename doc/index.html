@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>詳細情報 — M30011111</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="./timeline-navigation.css" rel="stylesheet">
 <style>
 :root {
   --blue: #3d7eff;
@@ -60,32 +61,7 @@ body {
   gap: 7px;
 }
 .hd-divider { width: 1px; height: 20px; background: #c7d4ea; }
-.hd-spacer { flex: 1; }
 /* ── Patient bar ── */
-#patient-bar {
-  background: #fff; border-bottom: 1px solid var(--border);
-  padding: 0 20px; height: 44px;
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-}
-.back-btn {
-  display: flex; align-items: center; gap: 4px;
-  font-size: 12px; color: var(--text-mid); cursor: pointer;
-  padding: 4px 9px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: var(--bg);
-  text-decoration: none; transition: all 0.15s;
-}
-.back-btn:hover { background: var(--blue-pale); border-color: #c7d8ff; color: var(--blue-mid); }
-.pt-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
-.pill {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 9px; border-radius: 20px;
-  font-size: 11px; font-weight: 500; white-space: nowrap; border: 1px solid transparent;
-}
-.pill-id   { background: var(--blue-pale); color: var(--blue-mid); border-color: #c7d8ff; font-family: var(--mono); }
-.pill-gray { background: var(--bg); color: var(--text-mid); border-color: var(--border); }
-.pill-cohort{ background: #fffbeb; color: #92400e; border-color: #fde68a; font-size: 10px; }
-.pt-spacer { flex: 1; }
-.pt-label { font-size: 11px; color: var(--text-light); }
 .btn {
   padding: 5px 13px; border-radius: var(--radius);
   font-size: 12px; font-weight: 500; cursor: pointer;
@@ -94,32 +70,19 @@ body {
 }
 .btn:hover { background: var(--bg); }
 .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue-mid); }
-/* ── Legend bar ── */
-#legend-bar {
-  background: var(--blue-pale); border-bottom: 1px solid var(--border);
-  padding: 6px 20px; display: flex; align-items: center; gap: 14px;
-  flex-shrink: 0; flex-wrap: wrap;
-}
-.data-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.leg-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-mid); }
-.ldot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
-.ldot-red { background: var(--red); }
-.ldot-yellow { background: var(--yellow); }
-.lline { width: 18px; height: 3px; border-radius: 2px; }
-.lline-blue { background: var(--blue); }
 /* ── Main ── */
 #main { flex: 1; overflow: hidden; display: flex; flex-direction: column; background: #fff;}
 .tl-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 .tl-scroll { flex: 1; overflow: auto; position: relative; }
-.tl-table { width: max-content; min-width: 100%; border-collapse: collapse; }
+.tl-table { width: max(100%, calc(190px + 112px * var(--timepoint-count, 10))); table-layout: fixed; border-collapse: collapse; }
 /* Header */
 .thead-group th {
   position: sticky; top: 0; z-index: 20;
-  background: #fff; border-bottom: 1px solid var(--border);
+  background: var(--blue-pale); border-bottom: 1px solid var(--border);
   font-weight: 500; text-align: center; padding: 0;
 }
-.thead-group th.col-label { left: 0; z-index: 30; text-align: left; width: 190px; min-width: 190px; }
-.tp-header { padding: 6px 10px 5px; min-width: 88px; }
+.thead-group th.col-label { left: 0; z-index: 30; text-align: left; border-right: 1px solid var(--border); background: var(--surface); }
+.tp-header { padding: 6px 10px 5px; overflow-wrap: anywhere; }
 .tp-date { font-size: 10px; color: var(--text-light); font-family: var(--mono); display: block; margin-bottom: 1px; }
 .tp-name { font-size: 11px; font-weight: 600; display: block; }
 .tp-name { color: var(--blue-dark); }
@@ -271,31 +234,47 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
 </head>
 <body>
 <div id="top-header">
-  <img id="logo" src="./image13215-yqx-200w.png" alt="Logo">
-  <h3>参加者データポータル</h3>
-  <div class="hd-spacer"></div>
+  <a href="../index.html" class="portal-home-link" aria-label="参加者一覧に戻る">
+    <img id="logo" src="./image13215-yqx-200w.png" alt="">
+    <h3>参加者データポータル</h3>
+  </a>
 </div>
 <div id="patient-bar">
-  <a href="../index.html" class="back-btn">← 戻る</a>
-  <div class="pt-sep"></div>
-  <!-- <span class="pt-label">参加者ID</span> -->
-  <span class="pill pill-id">M30011111</span>
-  <span class="pill pill-gray">56歳 · 男性</span>
-  <span class="pill pill-gray">登録日：2024-06-24</span>
-  <span class="pill pill-gray">コホートA：根治治療不能であり、緩和的薬物療法</span>
-  <span class="pill pill-gray">結腸・直腸癌</span>
-  <span class="pill pill-gray">再発/増悪回数: 2回</span>
-  <div class="pt-spacer"></div>
-</div>
-<div id="legend-bar">
-  <div class="data-group" aria-hidden="true" style="min-height:16px;"></div>
+  <div class="patient-details">
+    <div class="patient-details-anchor">
+      <button type="button" class="patient-details-trigger" aria-controls="patientDetailPanel" aria-expanded="false">M30011111</button>
+      <section class="patient-detail-panel" id="patientDetailPanel" aria-labelledby="patientDetailTitle" tabindex="0" hidden>
+        <h4 id="patientDetailTitle">参加者情報</h4>
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">値</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">年齢</th><td>56歳</td></tr>
+            <tr><th scope="row">登録日</th><td><time datetime="2024-06-24">2024-06-24</time></td></tr>
+            <tr><th scope="row">コホート</th><td class="patient-cohort-description">コホートA：根治治療不能であり、緩和的薬物療法</td></tr>
+            <tr><th scope="row">再発・増悪回数</th><td>2回</td></tr>
+            <tr><th scope="row">がん種</th><td><ul class="patient-cancer-types"><li>結腸・直腸癌</li></ul></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <span>男性</span>
+    <span class="patient-cancer-summary"></span>
+    <span class="patient-cohort-summary"></span>
+  </div>
+  <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
+    <option value="">基準日へ移動</option>
+  </select>
 </div>
 <div id="main">
   <div class="tl-wrap">
     <div class="tl-scroll" id="tlScroll">
       <table class="tl-table" id="tlTable">
         <colgroup><col style="width:190px;min-width:190px;"></colgroup>
-        <thead id="tlHead"></thead>
+        <thead id="tlHead">
+          <tr class="thead-group">
+            <th class="col-label" scope="col"></th>
+          </tr>
+        </thead>
         <tbody id="tlBody"></tbody>
       </table>
     </div>
@@ -334,11 +313,14 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
   </div>
 </div>
 <div class="tooltip" id="tooltip"></div>
+<script src="./timeline-navigation.js"></script>
 <script>
 const TPS = [
-  { id:'t0', date:'2024-06-24', name:'登録時',              phase:'e' },
+  { id:'t0', date:'2024-06-24', name:'登録時',               phase:'e', baseDate:'登録日' },
+  { id:'t-start', date:'2024-06-24', name:'治療開始時',       phase:'t', baseDate:'治療開始日' },
   { id:'t1', date:'2024-08-19', name:'治療開始後8w',        phase:'t' },
   { id:'t2', date:'2024-10-14', name:'治療開始後16w/増悪時', phase:'t' },
+  { id:'t-start2', date:'2024-10-14', name:'2次治療開始時',    phase:'t', baseDate:'2次治療開始日' },
   { id:'t3', date:'2024-12-09', name:'次治療開始後8w',      phase:'t' },
   { id:'t4', date:'2025-02-03', name:'次治療開始後16w',     phase:'t' },
   { id:'t5', date:'2025-03-31', name:'次治療開始後24w',     phase:'t' },
@@ -347,6 +329,7 @@ const TPS = [
 ];
 const N = TPS.length;
 const CL = {};
+let firstTimepoint = 0;
 function mkD(arr) {
   const out = [];
   for (let i = 0; i < N; i++) out.push(arr[i] !== undefined ? arr[i] : null);
@@ -363,8 +346,10 @@ function edcDot(color, visits) {
 const ROWS = [
   { type:'edc', label:'edc visit', dots: mkD([
     edcDot('blue',   [{ name:'症例登録票', status:'データ確定' }]),
+    edcDot('blue',   [{ name:'薬物療法歴 11', status:'データ確定' }]),
     edcDot('blue',   [{ name:'薬物療法歴 1', status:'データ確定' }]),
     edcDot('blue',   [{ name:'薬物療法歴 2', status:'データ確定' }]),
+    edcDot('blue',   [{ name:'薬物療法歴 12', status:'データ確定' }]),
     edcDot('red',    [
       { name:'薬物療法歴 3', status:'未入力' },
       { name:'薬物療法歴 4', status:'データ確定' }
@@ -390,9 +375,9 @@ const ROWS = [
   /* === 薬物療法 === */
   { type:'sub', label:'薬物療法', toggleKey:'grp-drug' },
   { type:'bar', label:'治療ライン 1', indent:'sub-item', collapseKey:'grp-drug',
-    start:1, end:2, color:'var(--blue)', dose:'500mg/month', barLabel:'FULVESTRANT (治療ライン 1)' },
+    start:1, end:3, color:'var(--blue)', dose:'500mg/month', barLabel:'FULVESTRANT (治療ライン 1)' },
   { type:'bar', label:'治療ライン 2', indent:'sub-item', collapseKey:'grp-drug',
-    start:3, end:7, color:'var(--blue)', dose:'500mg/month', barLabel:'治療ライン 2' },
+    start:4, end:9, color:'var(--blue)', dose:'500mg/month', barLabel:'治療ライン 2' },
   /* === 補助化学療法 === */
   { type:'sub', label:'補助化学療法', toggleKey:'grp-adj-chemo' },
   { type:'dot', label:'術前治療1', indent:'item', collapseKey:'grp-adj-chemo',
@@ -401,15 +386,15 @@ const ROWS = [
     dots: mkD([null,null,null,null,null,null,null,null]) },
   { type:'sec', label:'臨床画像・診断レポート' },
   { type:'dot', label:'PET-CT', indent:'item',
-    dots: mkD([null,null,null,null,'b',null,'b',null]), drawerType:'img' },
+    dots: mkD([null,null,null,null,null,null,'b',null,'b',null]), drawerType:'img' },
   { type:'dot', label:'CT', indent:'item',
-    dots: [{color:'b'}, null, null, {color:'b',count:2}, null, null, {color:'b'}, {color:'b'}], drawerType:'img' },
+    dots: [{color:'b'}, null, null, null, null, {color:'b',count:2}, null, null, {color:'b'}, {color:'b'}], drawerType:'img' },
   { type:'dot', label:'MRI', indent:'item',
-    dots: mkD([null,null,null,null,null,null,'b','b']), drawerType:'img' },
+    dots: mkD([null,null,null,null,null,null,null,null,'b','b']), drawerType:'img' },
   { type:'dot', label:'コンピュータX線撮影', indent:'item',
-    dots: mkD([null,null,'b',null,null,null,null,null]), drawerType:'img' },
+    dots: mkD([null,null,null,'b',null,null,null,null,null,null]), drawerType:'img' },
   { type:'dot', label:'内視鏡検査', indent:'item',
-    dots: mkD([null,'b',null,null,null,null,'b',null]), drawerType:'img' },
+    dots: mkD([null,null,'b',null,null,null,null,null,'b',null]), drawerType:'img' },
   /* === 病理画像 (コメントアウト) ===
   { type:'sec', label:'病理画像' },
   { type:'dot', label:'HE染色', indent:'item',
@@ -417,17 +402,18 @@ const ROWS = [
   === */
 ];
 function buildHead() {
-  let h = '<tr class="thead-group"><th class="col-label" style="border-right:1px solid var(--border);padding:8px 10px;font-size:11px;color:var(--text-light);font-weight:600;text-align:left;"></th>';
-  TPS.forEach(tp => {
-    h += `<th id="th-${tp.id}"><div class="tp-header">
+  const head = document.getElementById('tlHead').rows[0];
+  while (head.cells.length > 1) head.deleteCell(1);
+  const columns = TPS.slice(firstTimepoint).map(tp =>
+    `<th id="th-${tp.id}" scope="col"><div class="tp-header">
       <span class="tp-date">${tp.date}</span>
       <span class="tp-name">${tp.name}</span>
-    </div></th>`;
-  });
-  h += '</tr>';
-  document.getElementById('tlHead').innerHTML = h;
+    </div></th>`);
+  head.insertAdjacentHTML('beforeend', columns.join(''));
 }
 function buildBody() {
+  const timepoints = TPS.slice(firstTimepoint);
+  const columnCount = timepoints.length;
   let h = '';
   ROWS.forEach(row => {
     if (row.collapseKey) {
@@ -435,13 +421,14 @@ function buildBody() {
       if (keys.some(k => CL[k])) return;
     }
     if (row.type === 'sec') {
-      h += `<tr><td class="row-label sec-hd">${row.label}</td>${TPS.map(tp=>`<td class="sec-cell"></td>`).join('')}</tr>`;
+      h += `<tr><td class="row-label sec-hd">${row.label}</td>${timepoints.map(() => '<td class="sec-cell"></td>').join('')}</tr>`;
       return;
     }
     if (row.type === 'edc') {
       h += `<tr>
         <td class="row-label sec-hd">${row.label}</td>
-        ${TPS.map((tp,ci)=>{
+        ${timepoints.map((tp, offset) => {
+          const ci = firstTimepoint + offset;
           const d = row.dots?.[ci];
           const visits = edcVisitsFromDot(d);
           const action = visits.length ? ` onclick="openEdcPopup('${tp.id}','${tp.name}','${tp.date}',${ci})"` : '';
@@ -453,19 +440,19 @@ function buildBody() {
     if (row.type === 'sub') {
       const ic = row.toggleKey ? !!CL[row.toggleKey] : false;
       const btn = row.toggleKey ? `<button class="toggle-btn ${ic?'collapsed':''}" onclick="toggleGrp('${row.toggleKey}')">▼</button>` : '';
-      h += `<tr><td class="row-label sub-hd">${btn}${row.label}</td>${TPS.map(tp=>`<td class="sub-cell"></td>`).join('')}</tr>`;
+      h += `<tr><td class="row-label sub-hd">${btn}${row.label}</td>${timepoints.map(() => '<td class="sub-cell"></td>').join('')}</tr>`;
       return;
     }
     if (row.type === 'sub2') {
       const ic = row.toggleKey ? !!CL[row.toggleKey] : false;
       const btn = row.toggleKey ? `<button class="toggle-btn ${ic?'collapsed':''}" onclick="toggleGrp('${row.toggleKey}')">▼</button>` : '';
-      h += `<tr><td class="row-label sub-item" style="padding-left:36px;">${btn}${row.label}</td>${TPS.map(tp=>`<td class="sub-cell"></td>`).join('')}</tr>`;
+      h += `<tr><td class="row-label sub-item" style="padding-left:36px;">${btn}${row.label}</td>${timepoints.map(() => '<td class="sub-cell"></td>').join('')}</tr>`;
       return;
     }
     if (row.type === 'bar') {
-      const sp = (row.start / N) * 100;
-      const ep = ((row.end + 1) / N) * 100;
-      const w  = ep - sp;
+      const visibleStart = Math.max(row.start, firstTimepoint);
+      const left = (visibleStart - firstTimepoint) / columnCount * 100;
+      const width = (row.end + 1 - visibleStart) / columnCount * 100;
       const sd = TPS[row.start]?.date||'';
       const ed = TPS[row.end]?.date||'';
       const px = {item:32,'sub-item':44,deep:56}[row.indent]||32;
@@ -474,12 +461,12 @@ function buildBody() {
       const btn = row.toggleKey ? `<button class="toggle-btn ${ic?'collapsed':''}" onclick="toggleGrp('${row.toggleKey}')">▼</button>` : '';
       h += `<tr>
         <td class="row-label ${cls}" style="padding-left:${px}px;">${btn}${row.label}</td>
-        <td colspan="${N}" style="padding:0;border-bottom:1px dashed var(--border-dashed);position:relative;height:32px;">
-          <div class="treatment-bar"
-            style="left:${sp}%;width:${w}%;background:${row.color};"
+        <td colspan="${columnCount}" style="padding:0;border-bottom:1px dashed var(--border-dashed);position:relative;height:32px;">
+          ${row.end >= visibleStart ? `<div class="treatment-bar"
+            style="left:${left}%;width:${width}%;background:${row.color};"
             onmouseenter="showTip(event,'${row.barLabel||row.label}','${sd}','${ed}')"
             onmouseleave="hideTip()">
-          </div>
+          </div>` : ''}
         </td>
       </tr>`;
       return;
@@ -490,7 +477,8 @@ function buildBody() {
     const btn = row.toggleKey ? `<button class="toggle-btn ${ic?'collapsed':''}" onclick="toggleGrp('${row.toggleKey}')">▼</button>` : '';
     h += `<tr>
       <td class="row-label ${cls}" style="padding-left:${px}px;">${btn}${row.label}</td>
-      ${TPS.map((tp,ci)=>{
+      ${timepoints.map((tp, offset) => {
+        const ci = firstTimepoint + offset;
         const d = row.dots ? row.dots[ci] : null;
         const dh = renderDot(d, row.dotStyle);
         const dLabel = typeof d==='object'&&d ? d.color : (d||'null');
@@ -670,18 +658,26 @@ const TREATMENT_META = {
 };
 function openDrawer()  { document.getElementById('drawer').classList.add('open');    document.getElementById('drawerOverlay').classList.add('open'); }
 function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
+
+const timelineScroll = document.getElementById('tlScroll');
+const timelineTable = document.getElementById('tlTable');
+const timelineThumb = document.getElementById('mmThumb');
+
 function syncMinimap() {
-  const scr=document.getElementById('tlScroll');
-  const thumb=document.getElementById('mmThumb');
-  const ratio=scr.clientWidth/scr.scrollWidth;
-  thumb.style.width=Math.max(30,ratio*100)+'%';
-  thumb.style.left=(scr.scrollLeft/scr.scrollWidth*100)+'%';
+  const ratio = timelineScroll.clientWidth / timelineScroll.scrollWidth;
+  timelineThumb.style.width = `${Math.max(30, ratio * 100)}%`;
+  timelineThumb.style.left = `${timelineScroll.scrollLeft / timelineScroll.scrollWidth * 100}%`;
 }
-document.getElementById('tlScroll').addEventListener('scroll',()=>{ syncMinimap(); });
-buildHead();
-buildBody();
-setTimeout(()=>{ syncMinimap(); },150);
-window.addEventListener('resize',()=>{ syncMinimap(); });
+
+timelineScroll.addEventListener('scroll', syncMinimap);
+window.addEventListener('resize', syncMinimap);
+initBaseDateNavigation(TPS, start => {
+  firstTimepoint = start;
+  timelineTable.style.setProperty('--timepoint-count', N - start);
+  buildHead();
+  buildBody();
+  syncMinimap();
+});
 </script>
 </body>
 </html>
