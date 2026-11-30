@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>詳細情報 — M30022222</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../timeline-navigation.css" rel="stylesheet">
 <style>
 :root {
   --blue: #3d7eff; --blue-mid: #3b5bdb; --blue-dark: #1e3a8a;
@@ -24,17 +25,7 @@ body { display: flex; flex-direction: column; font-family: var(--font); backgrou
 #top-header { height: var(--header-h); background: var(--blue-light); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 14px; flex-shrink: 0; z-index: 100; }
 #top-header img#logo { height: 36px; width: auto; }
 #top-header h3 { font-size: 14px; font-weight: 600; color: var(--text-dark); display: flex; align-items: center; gap: 7px; }
-.hd-spacer { flex: 1; }
-#patient-bar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 20px; height: 44px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; overflow-x: auto; }
-.back-btn { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-mid); cursor: pointer; padding: 4px 9px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); text-decoration: none; transition: all 0.15s; }
-.back-btn:hover { background: var(--blue-pale); border-color: #c7d8ff; color: var(--blue-mid); }
-.pt-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
-.pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
-.pill-id { background: var(--blue-pale); color: var(--blue-mid); border-color: #c7d8ff; font-family: var(--mono); }
-.pill-gray { background: var(--bg); color: var(--text-mid); border-color: var(--border); }
-.pill-cohort { background: #fffbeb; color: #92400e; border-color: #fde68a; font-size: 10px; }
 .pt-spacer { flex: 1; }
-.pt-label { font-size: 11px; color: var(--text-light); }
 .btn { padding: 5px 13px; border-radius: var(--radius); font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-mid); font-family: var(--font); transition: all 0.15s; }
 .btn:hover { background: var(--bg); }
 .btn-success { background:#16a34a; color:#fff; border-color:#15803d; }
@@ -44,18 +35,12 @@ body { display: flex; flex-direction: column; font-family: var(--font); backgrou
 .btn-pending:hover { background:#fde68a; border-color:#d97706; }
 .section-label-with-action { display:inline-flex; align-items:center; gap:8px; }
 .section-label-with-action .btn-pending { padding:3px 9px; font-size:11px; line-height:1.2; }
-#legend-bar { background: var(--blue-pale); border-bottom: 1px solid var(--border); padding: 6px 20px; display: flex; align-items: center; gap: 14px; flex-shrink: 0; flex-wrap: wrap; }
-.data-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.leg-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-mid); }
-.ldot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
-.lline { width: 18px; height: 3px; border-radius: 2px; }
-.lline-blue { background: var(--blue); }
 #main { flex: 1; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
 .tl-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 .tl-scroll { flex: 1; overflow: auto; position: relative; }
 .tl-table { width: max-content; min-width: 100%; border-collapse: collapse; }
 .thead-group th { position: sticky; top: 0; z-index: 20; background: var(--blue-pale); border-bottom: 1px solid var(--border); font-weight: 500; text-align: center; padding: 0; }
-.thead-group th.col-label { left: 0; z-index: 30; text-align: left; width: 190px; min-width: 190px; background:#fff; }
+.thead-group th.col-label { left: 0; z-index: 30; text-align: left; width: 190px; min-width: 190px; border-right: 1px solid var(--border); background:#fff; }
 .tp-header { padding: 6px 10px 5px; min-width: 110px; }
 .tp-date { font-size: 10px; color: var(--text-light); font-family: var(--mono); display: block; margin-bottom: 1px; }
 .tp-name { font-size: 11px; font-weight: 600; display: block; color: var(--blue-dark); white-space: normal; }
@@ -74,7 +59,7 @@ td.sec-cell { background: var(--blue-pale); border-bottom: 1px dashed #c7d8ff; h
 .section-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
 .toggle-btn { background: none; border: none; cursor: pointer; color: var(--text-mid); font-size: 10px; padding: 0 6px 0 0; line-height: 1; transition: transform 0.15s; display: inline-block; vertical-align: middle; }
 .toggle-btn.collapsed { transform: rotate(-90deg); }
-.image-timeline-cell { padding: 0; height: 32px; min-width: 980px; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
+.image-timeline-cell { padding: 0; height: 32px; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
 .image-timeline { position: relative; height: 32px; width: 100%; }
 .tp-guide, .interval-guide { position: absolute; top: 0; bottom: 0; width: 1px; z-index: 0; }
 .tp-guide { background: rgba(61,126,255,0.18); }
@@ -95,9 +80,9 @@ td.sec-cell { background: var(--blue-pale); border-bottom: 1px dashed #c7d8ff; h
 td.span-bar-cell { padding: 0; height: 32px; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
 td.span-bar-cell .span-track { position: relative; height: 32px; width: 100%; }
 td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: translateY(-50%); }
-.tl-minimap { height: 22px; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; padding: 0 190px 0 190px; flex-shrink: 0; }
-.mm-track { flex:1; height:5px; background:var(--bg); border-radius:3px; position:relative; cursor:pointer; }
-.mm-thumb { position:absolute; top:0; height:100%; background:#c7d8ff; border-radius:3px; min-width:40px; }
+.tl-minimap { height: 22px; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; padding-inline: clamp(12px, 10vw, 190px); flex-shrink: 0; }
+.mm-track { flex:1; height:18px; padding-block:6.5px; background:var(--bg) content-box; position:relative; cursor:ew-resize; touch-action:none; }
+.mm-thumb { position:absolute; top:6.5px; height:5px; background:#c7d8ff; border-radius:3px; }
 .drawer-overlay { position:fixed; inset:0; background:rgba(26,35,50,0.18); z-index:200; opacity:0; pointer-events:none; transition:opacity 0.2s; }
 .drawer-overlay.open { opacity:1; pointer-events:all; }
 .drawer { position:fixed; top:0; right:0; bottom:0; width:370px; background:#fff; border-left:1px solid var(--border); z-index:201; transform:translateX(100%); transition:transform 0.22s cubic-bezier(0.4,0,0.2,1); display:flex; flex-direction:column; overflow:hidden; }
@@ -177,37 +162,48 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
 </head>
 <body>
 <div id="top-header">
-  <img id="logo" src="../image13215-yqx-200w.png" alt="Logo">
-  <h3>参加者データポータル</h3>
-  <div class="hd-spacer"></div>
+  <a href="../../index.html" class="portal-home-link" aria-label="参加者一覧に戻る" onclick="return confirmBack(event)">
+    <img id="logo" src="../image13215-yqx-200w.png" alt="">
+    <h3>参加者データポータル</h3>
+  </a>
 </div>
 <div id="patient-bar">
-  <a href="../../index.html" class="back-btn" onclick="return confirmBack(event)">戻る</a>
-  <div class="pt-sep"></div>
-  <!-- <span class="pt-label">表示中</span> -->
-  <span class="pill pill-id">M30022222</span>
-  <span class="pill pill-gray">75歳</span>
-  <span class="pill pill-gray">男性</span>
-  <span class="pill pill-gray">登録日：2019-07-31</span>
-  <span class="pill pill-cohort">コホートB3：根治的な非手術療法</span>
-  <span class="pill pill-gray">大腸癌</span>
-  <span class="pill pill-gray">再発/増悪回数: 2回</span>
-  <div class="pt-spacer"></div>
-</div>
-<div id="legend-bar">
-  <div class="data-group" aria-hidden="true" style="min-height:16px;"></div>
+  <div class="patient-details">
+    <div class="patient-details-anchor">
+      <button type="button" class="patient-details-trigger" aria-controls="patientDetailPanel" aria-expanded="false">M30022222</button>
+      <section class="patient-detail-panel" id="patientDetailPanel" aria-labelledby="patientDetailTitle" tabindex="0" hidden>
+        <h4 id="patientDetailTitle">参加者情報</h4>
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">値</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">年齢</th><td>75歳</td></tr>
+            <tr><th scope="row">登録日</th><td><time datetime="2019-07-31">2019-07-31</time></td></tr>
+            <tr><th scope="row">コホート</th><td class="patient-cohort-description">コホートB3：根治的な非手術療法</td></tr>
+            <tr><th scope="row">再発・増悪回数</th><td>2回</td></tr>
+            <tr><th scope="row">がん種</th><td><ul class="patient-cancer-types"><li>大腸癌</li></ul></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <span>男性</span>
+    <span class="patient-cancer-summary"></span>
+    <span class="patient-cohort-summary"></span>
+  </div>
+  <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
+    <option value="">基準日へ移動</option>
+  </select>
 </div>
 <div id="main">
   <div class="tl-wrap">
     <div class="tl-scroll" id="tlScroll">
       <table class="tl-table" id="tlTable">
         <colgroup><col style="width:190px;min-width:190px;"></colgroup>
-        <thead id="tlHead"></thead>
+        <thead id="tlHead"><tr class="thead-group"><th class="col-label" scope="col"></th></tr></thead>
         <tbody id="tlBody"></tbody>
       </table>
     </div>
     <div class="tl-minimap">
-      <div class="mm-track" id="mmTrack"><div class="mm-thumb" id="mmThumb"></div></div>
+      <div class="mm-track" id="mmTrack" role="scrollbar" tabindex="0" aria-label="タイムラインの横スクロール" aria-controls="tlScroll" aria-orientation="horizontal" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0"><div class="mm-thumb" id="mmThumb"></div></div>
     </div>
   </div>
 </div>
@@ -249,21 +245,24 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
   </div>
 </div>
 <div class="tooltip" id="tooltip"></div>
+<script src="../timeline-navigation.js"></script>
 <script>
 (() => {
   const APP_TPS = [
-    { id:'tp-reg',    date:'2019-07-31', name:'登録時' },
-    { id:'tp-surg',   date:'2019-08-15', name:'手術時' },
+    { id:'tp-reg',    date:'2019-07-31', name:'登録時', baseDate:'登録日' },
+    { id:'tp-surg',   date:'2019-08-15', name:'手術時', baseDate:'手術日' },
     { id:'tp-p4a',    date:'2019-09-12', name:'術後4w' },
-    { id:'tp-p12rec', date:'2019-11-07', name:'術後12w/再発時/手術時' },
+    { id:'tp-p12rec', date:'2019-11-07', name:'手術時', baseDate:'2次手術日' },
     { id:'tp-p4b',    date:'2019-12-05', name:'術後4w' },
     { id:'tp-rec',    date:'2020-03-15', name:'再発時' },
-    { id:'tp-tend',   date:'2020-09-15', name:'治療終了時' },
+    { id:'tp-tend',   date:'2020-09-15', name:'治療終了時', baseDate:'治療終了日' },
     { id:'tp-te4',    date:'2020-10-13', name:'治療終了後4w' },
     { id:'tp-te12',   date:'2020-12-08', name:'治療終了後12w' },
     { id:'tp-te24',   date:'2021-03-02', name:'治療終了後24w' },
   ];
   const IMAGE_TYPES = ['PET-CT', 'CT', 'MRI', 'コンピュータX線撮影', '内視鏡検査'];
+  let firstTimepoint = 0;
+  let visibleTimepoints = APP_TPS;
   const TP_OPTIONS = APP_TPS.map(tp => `<option value="${tp.id}">${tp.name}</option>`).join('');
   const REASON_OPTIONS = `
     <option value="">-- 理由選択 --</option>
@@ -293,10 +292,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     edcDot([{ name:'症例登録票', status:'データ確定' }]),
     edcDot([{ name:'手術', status:'データ確定' }]),
     edcDot([{ name:'再発1', status:'データ確定' }]),
-    edcDot([
-      { name:'手術', status:'未入力' },
-      { name:'再発2', status:'データ確定' },
-    ]),
+    edcDot([{ name:'再発2', status:'データ確定' }]),
     edcDot([{ name:'再発2', status:'データ確定' }]),
     edcDot([{ name:'再発2', status:'一時保存' }]),
     edcDot([{ name:'術前治療1', status:'データ確定' }]),
@@ -410,16 +406,16 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
         centers[th.dataset.tpId] = ((r.left + r.width / 2 - cellRect.left) / cellRect.width) * 100;
       });
       track.querySelectorAll('.treatment-bar[data-start-tp]').forEach(bar => {
-        const sp = centers[bar.dataset.startTp];
+        const sp = centers[bar.dataset.startTp] ?? 0;
         const ep = centers[bar.dataset.endTp];
-        if (sp == null || ep == null) return;
+        if (ep == null) return;
         bar.style.left = `${sp}%`;
         bar.style.width = `${Math.max(0, ep - sp)}%`;
       });
     });
   }
   function esc(v) { return String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
-  function renderPortal() { renderHead(); renderBody(); alignImageTimelineLayout(); syncMinimap(); }
+  function renderPortal() { renderBody(); alignImageTimelineLayout(); syncMinimap(); }
   function renderDot(d) {
     if (!d) return '';
     const color = typeof d === 'object' ? d.color : d;
@@ -428,20 +424,59 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     if (count && count > 1) return `<span class="dot-wrap"><span class="dot ${cls}"></span><span class="dot-count">${count}</span></span>`;
     return `<span class="dot ${cls}"></span>`;
   }
+  const timelineScroll = document.getElementById('tlScroll');
+  const minimapTrack = document.getElementById('mmTrack');
+  const minimapThumb = document.getElementById('mmThumb');
   function syncMinimap() {
-    const scr = document.getElementById('tlScroll'); const thumb = document.getElementById('mmThumb');
-    if (!scr || !thumb || !scr.scrollWidth) return;
-    const ratio = scr.clientWidth / scr.scrollWidth;
-    thumb.style.width = Math.max(30, ratio * 100) + '%';
-    thumb.style.left = (scr.scrollLeft / scr.scrollWidth * 100) + '%';
+    const maximum = timelineScroll.scrollWidth - timelineScroll.clientWidth;
+    const trackWidth = minimapTrack.clientWidth;
+    const ratio = timelineScroll.clientWidth / timelineScroll.scrollWidth;
+    const width = Math.min(trackWidth, Math.max(40, trackWidth * ratio));
+    const progress = maximum > 0 ? timelineScroll.scrollLeft / maximum : 0;
+    minimapThumb.style.width = `${width}px`;
+    minimapThumb.style.left = `${progress * (trackWidth - width)}px`;
+    minimapTrack.setAttribute('aria-valuemax', maximum);
+    minimapTrack.setAttribute('aria-valuenow', Math.round(timelineScroll.scrollLeft));
+  }
+  function initMinimapDrag() {
+    let grabOffset = 0;
+    function scrollFromPointer(event) {
+      const track = minimapTrack.getBoundingClientRect();
+      const travel = track.width - minimapThumb.getBoundingClientRect().width;
+      if (travel <= 0) return;
+      const progress = (event.clientX - track.left - grabOffset) / travel;
+      timelineScroll.scrollLeft = progress * (timelineScroll.scrollWidth - timelineScroll.clientWidth);
+    }
+    minimapTrack.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      syncMinimap();
+      const thumb = minimapThumb.getBoundingClientRect();
+      grabOffset = event.clientX >= thumb.left && event.clientX <= thumb.right ? event.clientX - thumb.left : thumb.width / 2;
+      minimapTrack.setPointerCapture(event.pointerId);
+      scrollFromPointer(event);
+    });
+    minimapTrack.addEventListener('pointermove', event => {
+      if (minimapTrack.hasPointerCapture(event.pointerId)) scrollFromPointer(event);
+    });
+    minimapTrack.addEventListener('keydown', event => {
+      const positions = {
+        ArrowLeft: timelineScroll.scrollLeft - 80,
+        ArrowRight: timelineScroll.scrollLeft + 80,
+        Home: 0,
+        End: timelineScroll.scrollWidth - timelineScroll.clientWidth,
+      };
+      if (!(event.key in positions)) return;
+      event.preventDefault();
+      timelineScroll.scrollLeft = positions[event.key];
+    });
   }
   function renderHead() {
-    const head =
-      `<tr class="thead-group"><th class="col-label" style="border-right:1px solid var(--border);padding:8px 10px;font-size:11px;color:var(--text-light);font-weight:600;text-align:left;"></th>` +
-      APP_TPS.map(tp => `<th data-tp-id="${tp.id}"><div class="tp-header">
+    const head = document.getElementById('tlHead').rows[0];
+    while (head.cells.length > 1) head.deleteCell(1);
+    const columns = visibleTimepoints.map(tp => `<th id="th-${tp.id}" data-tp-id="${tp.id}" scope="col"><div class="tp-header">
         <span class="tp-date">${tp.date}</span><span class="tp-name">${tp.name}</span>
-      </div></th>`).join('') + '</tr>';
-    document.getElementById('tlHead').innerHTML = head;
+      </div></th>`).join('');
+    head.insertAdjacentHTML('beforeend', columns);
   }
   function renderBody() {
     const rows = [];
@@ -481,7 +516,8 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
   }
   function renderEdcRow() {
     return `<tr><td class="row-label sec-hd">edc visit</td>` +
-      APP_TPS.map((tp, i) => {
+      visibleTimepoints.map((tp, offset) => {
+        const i = firstTimepoint + offset;
         const item = EDC_VISITS[i] || edcDot([{ name:`再発${i}`, status:'データ確定' }]);
         const cls = item.color === 'red' ? 'dot-red' : item.color === 'yellow' ? 'dot-yellow' : 'dot-blue';
         const dot = item.count
@@ -493,16 +529,16 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
       }).join('') + '</tr>';
   }
   function renderSection(label) {
-    return `<tr><td class="row-label sec-hd">${label}</td>${APP_TPS.map(() => `<td class="sec-cell"></td>`).join('')}</tr>`;
+    return `<tr><td class="row-label sec-hd">${label}</td>${visibleTimepoints.map(() => '<td class="sec-cell"></td>').join('')}</tr>`;
   }
   function renderSubHeader(label, toggleKey) {
     const collapsed = toggleKey ? !!CL[toggleKey] : false;
     const btn = toggleKey ? `<button class="toggle-btn ${collapsed ? 'collapsed' : ''}" onclick="toggleGrp('${toggleKey}')">▼</button>` : '';
-    return `<tr><td class="row-label sub-hd">${btn}${label}</td>${APP_TPS.map(() => `<td class="sub-cell"></td>`).join('')}</tr>`;
+    return `<tr><td class="row-label sub-hd">${btn}${label}</td>${visibleTimepoints.map(() => '<td class="sub-cell"></td>').join('')}</tr>`;
   }
   function renderSubSurgeryRow(label, tpIds) {
     return `<tr><td class="row-label sub-item">${label}</td>` +
-      APP_TPS.map(tp => {
+      visibleTimepoints.map(tp => {
         const hasDot = tpIds.includes(tp.id);
         const dot = hasDot ? '<span class="dot-surgery"></span>' : '';
         return `<td class="dc no-click">${dot}</td>`;
@@ -512,7 +548,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     const bars = segments.map(seg => {
       const sTP = tpById(seg.startTPId);
       const eTP = tpById(seg.endTPId);
-      if (!sTP || !eTP) return '';
+      if (!sTP || !visibleTimepoints.includes(eTP)) return '';
       const startPct = tpCenterPercent(sTP);
       const endPct = tpCenterPercent(eTP);
       const widthPct = Math.max(0, endPct - startPct);
@@ -525,7 +561,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
         onmouseenter="showBarTip(event,this)" onmousemove="moveBarTip(event)" onmouseleave="hideTip()"></div>`;
     }).join('');
     return `<tr><td class="row-label sub-item">${label}</td>` +
-      `<td class="span-bar-cell" colspan="${APP_TPS.length}">
+      `<td class="span-bar-cell" colspan="${visibleTimepoints.length}">
         <div class="span-track">${bars}</div>
       </td></tr>`;
   }
@@ -539,14 +575,14 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
       : (appState.auditLog.length ? `<button class="btn" type="button" onclick="toggleAuditPanel(true)">確認履歴</button>` : '');
     return `<tr>
       <td class="row-label sec-hd">${label}</td>
-      <td class="sec-cell sec-action-cell" colspan="${APP_TPS.length}">
+      <td class="sec-cell sec-action-cell" colspan="${visibleTimepoints.length}">
         <div class="section-actions">${actions}</div>
       </td>
     </tr>`;
   }
   function renderImageRow(type) {
     return `<tr><td class="row-label item-row">${type}</td>` +
-      `<td class="image-timeline-cell" colspan="${APP_TPS.length}">
+      `<td class="image-timeline-cell" colspan="${visibleTimepoints.length}">
         <div class="image-timeline">
           ${appState.judgeMode ? renderGridGuides() : ''}
           ${renderImageDots(type)}
@@ -554,8 +590,11 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
       </td></tr>`;
   }
   function renderGridGuides() {
-    const tpGuides = APP_TPS.map(tp => `<span class="tp-guide" data-tp-id="${tp.id}" style="left:${tpCenterPercent(tp)}%;"></span>`).join('');
-    const intervalGuides = APP_TPS.slice(0, -1).map((_, i) => `<span class="interval-guide" data-interval-index="${i}" style="left:${fallbackPositionForKey(`mid:${i}`)}%;"></span>`).join('');
+    const tpGuides = visibleTimepoints.map(tp => `<span class="tp-guide" data-tp-id="${tp.id}" style="left:${tpCenterPercent(tp)}%;"></span>`).join('');
+    const intervalGuides = visibleTimepoints.slice(0, -1).map((_, offset) => {
+      const i = firstTimepoint + offset;
+      return `<span class="interval-guide" data-interval-index="${i}" style="left:${fallbackPositionForKey(`mid:${i}`)}%;"></span>`;
+    }).join('');
     return tpGuides + intervalGuides;
   }
   function renderImageDots(type) {
@@ -564,7 +603,11 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
       if (rec.decision === 'unjudged' && !rec.inRange) return appState.judgeMode;
       return rec.decision !== 'exclude';
     });
-    const keys = [...new Set(visible.flatMap(displayKeys))].sort((a, b) => fallbackPositionForKey(a) - fallbackPositionForKey(b));
+    const keys = [...new Set(visible.flatMap(displayKeys))]
+      .filter(key => key.startsWith('tp:')
+        ? visibleTimepoints.some(tp => key === `tp:${tp.id}`)
+        : Number(key.slice(4)) >= firstTimepoint)
+      .sort((a, b) => fallbackPositionForKey(a) - fallbackPositionForKey(b));
     return keys.map(key => {
       const records = visible.filter(rec => displayKeys(rec).includes(key));
       const hasUnjudgedOutside = records.some(rec => !rec.inRange && rec.decision === 'unjudged');
@@ -947,7 +990,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
         <button class="popup-page-btn" type="button" onclick="changeImagePopupPage(1)" ${index === records.length - 1 ? 'disabled' : ''}>次へ</button>
       </div>` : ''}`;
   };
-  document.getElementById('tlScroll').addEventListener('scroll', syncMinimap);
+  timelineScroll.addEventListener('scroll', syncMinimap);
   document.addEventListener('mousemove', e => {
     const tt = document.getElementById('tooltip');
     if (!tt.classList.contains('show')) return;
@@ -955,7 +998,13 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
   });
   window.addEventListener('resize', () => { alignImageTimelineLayout(); syncMinimap(); });
   if (document.fonts?.ready) { document.fonts.ready.then(() => alignImageTimelineLayout()); }
-  renderPortal();
+  initBaseDateNavigation(APP_TPS, start => {
+    firstTimepoint = start;
+    visibleTimepoints = APP_TPS.slice(start);
+    renderHead();
+    renderPortal();
+  });
+  initMinimapDrag();
 })();
 </script>
 </body>
