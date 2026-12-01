@@ -114,13 +114,55 @@
   #baseDateSelect { max-width: 100%; min-width: 155px; }
   .patient-detail-panel { max-height: min(360px, calc(100dvh - var(--header-h) - 78px)); }
 }
-.timeline-history-toggle {
-  position: absolute; top: 50%; inset-inline-end: -8px; transform: translateY(-50%);
-  min-height: 23px; padding: 2px 5px; white-space: nowrap;
-  border: 1px solid #b3c4dc; border-radius: 4px; background: var(--surface);
-  color: var(--blue-dark); font: 600 11px var(--font); cursor: pointer;
+.timeline-history-toggle:not([hidden]) {
+  --history-icon-size: 24px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--history-icon-size);
+  height: var(--history-icon-size);
+  margin-block: 4px;
+  margin-inline: auto calc(var(--history-icon-size) / -2);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: #0b65ec;
+  box-shadow: 0 2px 5px rgba(26, 35, 50, 0.12);
+  cursor: pointer;
 }
-.timeline-history-toggle:hover { background: var(--blue-light); }
+.timeline-history-toggle::before,
+.timeline-history-toggle::after {
+  content: '';
+  grid-area: 1 / 1;
+}
+.timeline-history-toggle::before { width: 8px; border-block-start: 2px solid currentColor; }
+.timeline-history-toggle::after { height: 8px; border-inline-start: 2px solid currentColor; }
+.timeline-history-toggle[aria-expanded="true"]::after { visibility: hidden; }
+.timeline-history-toggle:not([hidden]):hover { background: var(--blue-pale); }
+.timeline-history-toggle:focus-visible { outline: 2px solid var(--blue-mid); outline-offset: 2px; }
+.timeline-history-tooltip {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + 6px);
+  transform: translateY(-50%);
+  padding: 4px 7px;
+  border-radius: var(--radius);
+  background: var(--text-dark);
+  color: var(--surface);
+  font: 500 11px/1.3 var(--font);
+  white-space: nowrap;
+  visibility: hidden;
+}
+.timeline-history-tooltip::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  width: 7px;
+}
+.timeline-history-toggle:hover .timeline-history-tooltip,
+.timeline-history-toggle:focus-visible .timeline-history-tooltip { visibility: visible; }
 .thead-group th[aria-current="location"] {
   background: var(--blue-soft);
 }

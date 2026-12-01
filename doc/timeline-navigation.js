@@ -49,6 +49,10 @@ function initBaseDateNavigation(timepoints, renderColumns) {
   toggle.id = 'timelineHistoryToggle';
   toggle.className = 'timeline-history-toggle';
   toggle.setAttribute('aria-controls', table.id);
+  const tooltip = document.createElement('span');
+  tooltip.className = 'timeline-history-tooltip';
+  tooltip.setAttribute('aria-hidden', 'true');
+  toggle.append(tooltip);
   lane.append(toggle);
   const highlight = document.createElement('div');
   highlight.className = 'base-date-column';
@@ -77,13 +81,11 @@ function initBaseDateNavigation(timepoints, renderColumns) {
 
   function render() {
     const selected = timepoints[selectedIndex];
-    const first = timepoints[0];
     toggle.hidden = selectedIndex <= 0;
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? '› 折りたたむ' : '‹ すべて表示';
-    toggle.title = expanded
-      ? `基準日前を折りたたみ、${selected.baseDate}へ戻る`
-      : `最初のタイムポイント「${first.name}」（${first.date}）から全期間を表示`;
+    const label = expanded ? '折りたたむ' : 'すべて表示';
+    toggle.setAttribute('aria-label', label);
+    tooltip.textContent = label;
 
     resizeObserver.disconnect();
     scroll.scrollLeft = 0;
