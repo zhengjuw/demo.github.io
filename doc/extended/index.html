@@ -67,7 +67,6 @@ td.sec-cell { background: var(--blue-pale); border-bottom: 1px dashed #c7d8ff; h
 .dot-red { background: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.14); }
 .dot-yellow { background: var(--yellow); box-shadow: 0 0 0 2px rgba(250,204,21,0.25); }
 .dot-gray { border: 1.5px solid #c7d4ea; background: #f5f7fa; }
-.dot-surgery { width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--blue); background: transparent; display: inline-block; vertical-align: middle; }
 .treatment-bar { height: 5px; border-radius: 3px; cursor: pointer; transition: height 0.15s, opacity 0.15s; }
 .treatment-bar:hover { height: 8px; opacity: 0.9; }
 td.span-bar-cell { padding: 0; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
@@ -498,7 +497,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     return `<tr><td class="row-label sub-item">${label}</td>` +
       visibleTimepoints.map(tp => {
         const hasDot = tpIds.includes(tp.id);
-        const dot = hasDot ? '<span class="dot-surgery"></span>' : '';
+        const dot = hasDot ? '<span class="dot-surgery" role="img" aria-label="手術"></span>' : '';
         return `<td class="dc no-click">${dot}</td>`;
       }).join('') + '</tr>';
   }
