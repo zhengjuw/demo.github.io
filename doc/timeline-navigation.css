@@ -184,6 +184,13 @@ td.row-label.sec-hd,
 td.row-label, td.dc, #tlBody .edc-row td,
 .image-timeline, .span-track { height: var(--timeline-data-row-height); }
 .dot-wrap { position: relative; display: inline-block; line-height: 1; vertical-align: middle; }
+.dot-surgery {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  background: url('./icon-scalpel.svg') center / contain no-repeat;
+}
 .dot-count {
   position: absolute; top: -4px; right: -7px;
   font-size: 8px; font-weight: 700;

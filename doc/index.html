@@ -131,11 +131,6 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
 .dot-yellow  { background: var(--yellow); box-shadow: 0 0 0 2px rgba(250,204,21,0.25); }
 .dot-gray    { border: 1.5px solid #c7d4ea; background: #f5f7fa; }
 .dot-pending { border: 1.5px dashed #94a3b8; background: transparent; }
-.dot-surgery {
-  width: 9px; height: 9px; border-radius: 2px;
-  border: 1.5px solid var(--blue); background: transparent;
-  display: inline-block; vertical-align: middle;
-}
 /* Bars */
 .treatment-bar {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -466,7 +461,7 @@ function buildBody() {
 }
 function renderDot(d, style) {
   if (!d) return '';
-  if (style === 'surgery') return '<span class="dot-surgery"></span>';
+  if (style === 'surgery') return '<span class="dot-surgery" role="img" aria-label="手術"></span>';
   let color, count;
   if (typeof d === 'object') { color = d.color; count = d.count; }
   else color = d;
