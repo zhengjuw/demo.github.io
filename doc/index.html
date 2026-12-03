@@ -53,7 +53,7 @@ body {
   width: auto;
 }
 #top-header h3 {
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-dark);
   display: flex;
@@ -74,28 +74,21 @@ body {
 #main { flex: 1; overflow: hidden; display: flex; flex-direction: column; background: #fff;}
 .tl-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 .tl-scroll { flex: 1; overflow: auto; position: relative; }
-.tl-table { width: max(100%, calc(190px + 112px * var(--timepoint-count, 10))); table-layout: fixed; border-collapse: collapse; }
 /* Header */
 .thead-group th {
   position: sticky; top: 0; z-index: 20;
   background: var(--blue-pale); border-bottom: 1px solid var(--border);
   font-weight: 500; text-align: center; padding: 0;
 }
-.thead-group th.col-label { left: 0; z-index: 30; text-align: left; border-right: 1px solid var(--border); background: var(--surface); }
-.tp-header { padding: 6px 10px 5px; overflow-wrap: anywhere; }
-.tp-date { font-size: 10px; color: var(--text-light); font-family: var(--mono); display: block; margin-bottom: 1px; }
-.tp-name { font-size: 11px; font-weight: 600; display: block; }
-.tp-name { color: var(--blue-dark); }
+.thead-group th.col-label { left: 0; z-index: 30; text-align: left; border-right: 1px solid var(--border); }
 /* Label column (Sticky Left) */
 td.row-label {
   position: sticky; left: 0; z-index: 10;
   background: #fff; border-right: 1px solid var(--border);
   padding: 0 0 0 10px; white-space: nowrap;
-  font-size: 11px; color: var(--text-mid); height: 32px;
+  font-size: 11px; color: var(--text-mid);
 }
 td.row-label.sec-hd {
-  background: var(--blue-pale); font-size: 11px; font-weight: 700;
-  color: var(--blue-mid); letter-spacing: 0.03em; text-transform: uppercase;
   height: 26px; padding-left: 10px; border-top: 1px solid #c7d8ff;
 }
 td.row-label.sub-hd { background: #f8faff; font-weight: 600; color: var(--text-dark); height: 26px; padding-left: 20px; }
@@ -113,7 +106,7 @@ td.row-label.deep-item { padding-left: 56px; color: var(--text-light); }
 .toggle-btn.collapsed { transform: rotate(-90deg); }
 /* Data cells */
 td.dc {
-  text-align: center; vertical-align: middle; height: 32px;
+  text-align: center; vertical-align: middle;
   border-bottom: 1px dashed var(--border-dashed);
   position: relative; cursor: pointer; transition: background 0.1s;
 }
@@ -138,15 +131,6 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
 .dot-yellow  { background: var(--yellow); box-shadow: 0 0 0 2px rgba(250,204,21,0.25); }
 .dot-gray    { border: 1.5px solid #c7d4ea; background: #f5f7fa; }
 .dot-pending { border: 1.5px dashed #94a3b8; background: transparent; }
-.dot-wrap { position: relative; display: inline-block; }
-.dot-count {
-  position: absolute; top: -6px; right: -7px;
-  font-size: 8px; font-weight: 700;
-  background: var(--blue-mid); color: #fff;
-  border-radius: 50%; width: 12px; height: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--mono); line-height: 1; pointer-events: none; z-index: 3;
-}
 .dot-surgery {
   width: 9px; height: 9px; border-radius: 2px;
   border: 1.5px solid var(--blue); background: transparent;
@@ -219,11 +203,6 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
   box-shadow: 0 1px 4px rgba(61,126,255,0.25);
 }
 .btn-dicom:hover { background: var(--blue-mid); box-shadow: 0 2px 8px rgba(61,126,255,0.35); }
-.section-label-with-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
 .section-label-with-action .btn-dicom {
   padding: 4px 10px;
   font-size: 11px;
@@ -240,6 +219,15 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
   </a>
 </div>
 <div id="patient-bar">
+  <div class="patient-context">
+    <span class="patient-cohort-summary"></span>
+    <div class="patient-baseline">
+      <label for="baseDateSelect">基準日：</label>
+      <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
+        <option value="" disabled selected>選択</option>
+      </select>
+    </div>
+  </div>
   <div class="patient-details">
     <div class="patient-details-anchor">
       <button type="button" class="patient-details-trigger" aria-controls="patientDetailPanel" aria-expanded="false">M30011111</button>
@@ -259,17 +247,13 @@ td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light)
     </div>
     <span>男性</span>
     <span class="patient-cancer-summary"></span>
-    <span class="patient-cohort-summary"></span>
   </div>
-  <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
-    <option value="">基準日へ移動</option>
-  </select>
 </div>
 <div id="main">
   <div class="tl-wrap">
     <div class="tl-scroll" id="tlScroll">
       <table class="tl-table" id="tlTable">
-        <colgroup><col style="width:190px;min-width:190px;"></colgroup>
+        <colgroup><col></colgroup>
         <thead id="tlHead">
           <tr class="thead-group">
             <th class="col-label" scope="col"></th>
@@ -401,16 +385,6 @@ const ROWS = [
     dots: mkD([null,null,null,null,null,null,null,null]), drawerType:'path' }
   === */
 ];
-function buildHead() {
-  const head = document.getElementById('tlHead').rows[0];
-  while (head.cells.length > 1) head.deleteCell(1);
-  const columns = TPS.slice(firstTimepoint).map(tp =>
-    `<th id="th-${tp.id}" scope="col"><div class="tp-header">
-      <span class="tp-date">${tp.date}</span>
-      <span class="tp-name">${tp.name}</span>
-    </div></th>`);
-  head.insertAdjacentHTML('beforeend', columns.join(''));
-}
 function buildBody() {
   const timepoints = TPS.slice(firstTimepoint);
   const columnCount = timepoints.length;
@@ -425,7 +399,7 @@ function buildBody() {
       return;
     }
     if (row.type === 'edc') {
-      h += `<tr>
+      h += `<tr class="edc-row">
         <td class="row-label sec-hd">${row.label}</td>
         ${timepoints.map((tp, offset) => {
           const ci = firstTimepoint + offset;
@@ -461,7 +435,7 @@ function buildBody() {
       const btn = row.toggleKey ? `<button class="toggle-btn ${ic?'collapsed':''}" onclick="toggleGrp('${row.toggleKey}')">▼</button>` : '';
       h += `<tr>
         <td class="row-label ${cls}" style="padding-left:${px}px;">${btn}${row.label}</td>
-        <td colspan="${columnCount}" style="padding:0;border-bottom:1px dashed var(--border-dashed);position:relative;height:32px;">
+        <td colspan="${columnCount}" style="padding:0;border-bottom:1px dashed var(--border-dashed);position:relative;">
           ${row.end >= visibleStart ? `<div class="treatment-bar"
             style="left:${left}%;width:${width}%;background:${row.color};"
             onmouseenter="showTip(event,'${row.barLabel||row.label}','${sd}','${ed}')"
@@ -660,7 +634,6 @@ function openDrawer()  { document.getElementById('drawer').classList.add('open')
 function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
 
 const timelineScroll = document.getElementById('tlScroll');
-const timelineTable = document.getElementById('tlTable');
 const timelineThumb = document.getElementById('mmThumb');
 
 function syncMinimap() {
@@ -673,8 +646,7 @@ timelineScroll.addEventListener('scroll', syncMinimap);
 window.addEventListener('resize', syncMinimap);
 initBaseDateNavigation(TPS, start => {
   firstTimepoint = start;
-  timelineTable.style.setProperty('--timepoint-count', N - start);
-  buildHead();
+  renderTimepointHeaders(TPS.slice(start));
   buildBody();
   syncMinimap();
 });

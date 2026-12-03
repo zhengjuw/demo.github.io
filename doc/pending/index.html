@@ -33,34 +33,29 @@ body { display: flex; flex-direction: column; font-family: var(--font); backgrou
 .btn:disabled, .btn:disabled:hover { background:#cbd5e1; color:#64748b; border-color:#cbd5e1; cursor:default; }
 .btn-pending { background:#fef3c7; color:#92400e; border-color:#f59e0b; }
 .btn-pending:hover { background:#fde68a; border-color:#d97706; }
-.section-label-with-action { display:inline-flex; align-items:center; gap:8px; }
-.section-label-with-action .btn-pending { padding:3px 9px; font-size:11px; line-height:1.2; }
 #main { flex: 1; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
 .tl-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 .tl-scroll { flex: 1; overflow: auto; position: relative; }
-.tl-table { width: max-content; min-width: 100%; border-collapse: collapse; }
 .thead-group th { position: sticky; top: 0; z-index: 20; background: var(--blue-pale); border-bottom: 1px solid var(--border); font-weight: 500; text-align: center; padding: 0; }
-.thead-group th.col-label { left: 0; z-index: 30; text-align: left; width: 190px; min-width: 190px; border-right: 1px solid var(--border); background:#fff; }
-.tp-header { padding: 6px 10px 5px; min-width: 110px; }
-.tp-date { font-size: 10px; color: var(--text-light); font-family: var(--mono); display: block; margin-bottom: 1px; }
-.tp-name { font-size: 11px; font-weight: 600; display: block; color: var(--blue-dark); white-space: normal; }
-td.row-label { position: sticky; left: 0; z-index: 10; background: #fff; border-right: 1px solid var(--border); padding: 0 0 0 10px; white-space: nowrap; font-size: 11px; color: var(--text-mid); height: 32px; }
-td.row-label.sec-hd { background: var(--blue-pale); font-size: 11px; font-weight: 700; color: var(--blue-mid); letter-spacing: 0.03em; text-transform: uppercase; height: 26px; padding-left: 10px; border-top: 1px solid #c7d8ff; }
+.thead-group th.col-label { left: 0; z-index: 30; text-align: left; border-right: 1px solid var(--border); }
+td.row-label { position: sticky; left: 0; z-index: 10; background: #fff; border-right: 1px solid var(--border); padding: 0 0 0 10px; white-space: nowrap; font-size: 11px; color: var(--text-mid); }
+td.row-label.sec-hd { height: 26px; padding-left: 10px; border-top: 1px solid #c7d8ff; }
 td.row-label.sub-hd { background: #f8faff; font-weight: 600; color: var(--text-dark); height: 26px; padding-left: 20px; font-size: 12px; }
 td.row-label.item-row { padding-left: 32px; }
 td.row-label.sub-item { padding-left: 44px; color: var(--text-dark); font-weight: 500; }
 td.sub-cell { background: #f8faff; border-bottom: 1px dashed var(--border-light); height: 26px; }
-td.dc { text-align: center; vertical-align: middle; height: 32px; border-bottom: 1px dashed var(--border-dashed); position: relative; cursor: pointer; transition: background 0.1s; }
+td.dc { text-align: center; vertical-align: middle; border-bottom: 1px dashed var(--border-dashed); position: relative; cursor: pointer; transition: background 0.1s; }
 td.dc:hover { background: rgba(61,126,255,0.04); }
 td.dc.no-click { cursor: default; }
 td.dc.no-click:hover { background: transparent; }
 td.sec-cell { background: var(--blue-pale); border-bottom: 1px dashed #c7d8ff; height: 26px; border-top: 1px solid #c7d8ff; text-align: center; vertical-align: middle; }
-.sec-action-cell { padding: 0 10px; }
-.section-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+.sec-action-cell { padding: 0 2px; }
+.section-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.section-actions .btn { padding-inline: 4px; }
 .toggle-btn { background: none; border: none; cursor: pointer; color: var(--text-mid); font-size: 10px; padding: 0 6px 0 0; line-height: 1; transition: transform 0.15s; display: inline-block; vertical-align: middle; }
 .toggle-btn.collapsed { transform: rotate(-90deg); }
-.image-timeline-cell { padding: 0; height: 32px; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
-.image-timeline { position: relative; height: 32px; width: 100%; }
+.image-timeline-cell { padding: 0; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
+.image-timeline { position: relative; width: 100%; }
 .tp-guide, .interval-guide { position: absolute; top: 0; bottom: 0; width: 1px; z-index: 0; }
 .tp-guide { background: rgba(61,126,255,0.18); }
 .interval-guide { background: rgba(220,38,38,0.14); }
@@ -72,13 +67,11 @@ td.sec-cell { background: var(--blue-pale); border-bottom: 1px dashed #c7d8ff; h
 .dot-red { background: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.14); }
 .dot-yellow { background: var(--yellow); box-shadow: 0 0 0 2px rgba(250,204,21,0.25); }
 .dot-gray { border: 1.5px solid #c7d4ea; background: #f5f7fa; }
-.dot-wrap { position: relative; display: inline-block; }
-.dot-count { position: absolute; top: -6px; right: -7px; font-size: 8px; font-weight: 700; background: var(--blue-mid); color: #fff; border-radius: 50%; width: 12px; height: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); line-height: 1; pointer-events: none; z-index: 3; }
 .dot-surgery { width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--blue); background: transparent; display: inline-block; vertical-align: middle; }
 .treatment-bar { height: 5px; border-radius: 3px; cursor: pointer; transition: height 0.15s, opacity 0.15s; }
 .treatment-bar:hover { height: 8px; opacity: 0.9; }
-td.span-bar-cell { padding: 0; height: 32px; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
-td.span-bar-cell .span-track { position: relative; height: 32px; width: 100%; }
+td.span-bar-cell { padding: 0; border-bottom: 1px dashed var(--border-dashed); position: relative; background: #fff; }
+td.span-bar-cell .span-track { position: relative; width: 100%; }
 td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: translateY(-50%); }
 .tl-minimap { height: 22px; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; padding-inline: clamp(12px, 10vw, 190px); flex-shrink: 0; }
 .mm-track { flex:1; height:18px; padding-block:6.5px; background:var(--bg) content-box; position:relative; cursor:ew-resize; touch-action:none; }
@@ -168,6 +161,15 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
   </a>
 </div>
 <div id="patient-bar">
+  <div class="patient-context">
+    <span class="patient-cohort-summary"></span>
+    <div class="patient-baseline">
+      <label for="baseDateSelect">基準日：</label>
+      <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
+        <option value="" disabled selected>選択</option>
+      </select>
+    </div>
+  </div>
   <div class="patient-details">
     <div class="patient-details-anchor">
       <button type="button" class="patient-details-trigger" aria-controls="patientDetailPanel" aria-expanded="false">M30022222</button>
@@ -187,17 +189,13 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     </div>
     <span>男性</span>
     <span class="patient-cancer-summary"></span>
-    <span class="patient-cohort-summary"></span>
   </div>
-  <select id="baseDateSelect" aria-label="基準日へ移動" autocomplete="off">
-    <option value="">基準日へ移動</option>
-  </select>
 </div>
 <div id="main">
   <div class="tl-wrap">
     <div class="tl-scroll" id="tlScroll">
       <table class="tl-table" id="tlTable">
-        <colgroup><col style="width:190px;min-width:190px;"></colgroup>
+        <colgroup><col></colgroup>
         <thead id="tlHead"><tr class="thead-group"><th class="col-label" scope="col"></th></tr></thead>
         <tbody id="tlBody"></tbody>
       </table>
@@ -470,14 +468,6 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
       timelineScroll.scrollLeft = positions[event.key];
     });
   }
-  function renderHead() {
-    const head = document.getElementById('tlHead').rows[0];
-    while (head.cells.length > 1) head.deleteCell(1);
-    const columns = visibleTimepoints.map(tp => `<th id="th-${tp.id}" data-tp-id="${tp.id}" scope="col"><div class="tp-header">
-        <span class="tp-date">${tp.date}</span><span class="tp-name">${tp.name}</span>
-      </div></th>`).join('');
-    head.insertAdjacentHTML('beforeend', columns);
-  }
   function renderBody() {
     const rows = [];
     rows.push(renderEdcRow());
@@ -515,7 +505,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
     document.getElementById('tlBody').innerHTML = rows.join('');
   }
   function renderEdcRow() {
-    return `<tr><td class="row-label sec-hd">edc visit</td>` +
+    return `<tr class="edc-row"><td class="row-label sec-hd">edc visit</td>` +
       visibleTimepoints.map((tp, offset) => {
         const i = firstTimepoint + offset;
         const item = EDC_VISITS[i] || edcDot([{ name:`再発${i}`, status:'データ確定' }]);
@@ -1001,7 +991,7 @@ td.span-bar-cell .treatment-bar { position: absolute; top: 50%; transform: trans
   initBaseDateNavigation(APP_TPS, start => {
     firstTimepoint = start;
     visibleTimepoints = APP_TPS.slice(start);
-    renderHead();
+    renderTimepointHeaders(visibleTimepoints);
     renderPortal();
   });
   initMinimapDrag();
